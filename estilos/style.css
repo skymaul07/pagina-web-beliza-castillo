@@ -774,3 +774,52 @@ ul li a:hover {
         order: 3;
     }
 }
+
+/* ==========================================================================
+   BANNER DE RESERVAS: fondo bordó sólido con botón dorado
+   ========================================================================== */
+.banner-reserva {
+    background-color: #660000;
+    padding: 70px 20px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    z-index: 3;
+}
+
+.banner-reserva-texto {
+    color: white;
+    font-size: 26px;
+    font-weight: 300;
+    margin: 0 0 28px;
+    letter-spacing: 1px;
+}
+
+.btn-reserva {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #b8892b;
+    color: white;
+    padding: 16px 44px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: all 0.3s ease;
+}
+
+.btn-reserva:hover {
+    background-color: #d4af37;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 600px) {
+    .banner-reserva { padding: 50px 20px; }
+    .banner-reserva-texto { font-size: 20px; }
+    .btn-reserva { font-size: 17px; padding: 14px 32px; }
+}
