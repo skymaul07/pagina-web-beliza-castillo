@@ -47,6 +47,10 @@ async function inicializarTienda() {
                     <button class="btn-agregar" data-id="${producto.id}" style="background-color: #660000; color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; font-size: 14px; transition: all 0.3s ease;">
                         Añadir al Carrito
                     </button>
+                    ${producto.hotmart ? `
+                    <a class="btn-internacional" href="${producto.hotmart}" target="_blank" rel="noopener">
+                        🌎 Pago internacional
+                    </a>` : ''}
                 </div>
             `;
         });

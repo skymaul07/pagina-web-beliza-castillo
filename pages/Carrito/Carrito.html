@@ -202,6 +202,54 @@
             .contenedor-totales-acciones { align-items: center; }
             .nota-pago-whatsapp { max-width: 100% !important; }
         }
+
+        /* Pago internacional (Hotmart) */
+        .bloque-internacional {
+            width: 100%;
+            max-width: 520px;
+            background: #fff;
+            border: 1px solid #eadfc0;
+            border-radius: 14px;
+            padding: 20px 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            font-family: 'Poppins', sans-serif;
+        }
+        .titulo-internacional {
+            margin: 0 0 4px;
+            font-weight: 700;
+            color: #660000;
+        }
+        .texto-internacional {
+            margin: 0 0 14px;
+            font-size: 14px;
+            color: #555;
+        }
+        .fila-internacional {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-top: 1px solid #f1ead6;
+            font-size: 14px;
+        }
+        .fila-internacional a {
+            flex-shrink: 0;
+            background-color: #b8892b;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 20px;
+            transition: background-color 0.3s ease;
+        }
+        .fila-internacional a:hover {
+            background-color: #d4af37;
+        }
+        .fila-internacional .sin-link {
+            color: #888;
+            font-size: 13px;
+        }
     </style>
 </head>
 <body>
@@ -291,6 +339,13 @@
             <div class="bloque-botones-finales">
                 <button id="btn-vaciar" class="btn-vaciar">Vaciar Carrito</button>
                 <button id="btn-finalizar" class="btn-confirmar">Proceder al Pago</button>
+            </div>
+
+            <!-- PAGO INTERNACIONAL (Hotmart): un link por servicio -->
+            <div id="bloque-internacional" class="bloque-internacional" style="display: none;">
+                <p class="titulo-internacional">🌎 ¿Estás fuera de Argentina?</p>
+                <p class="texto-internacional">Pagá cada servicio con tarjeta internacional o PayPal a través de Hotmart:</p>
+                <div id="lista-internacional"></div>
             </div>
         </div>
     </main>

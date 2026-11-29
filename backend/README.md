@@ -38,7 +38,7 @@ backend/
 | PUT | /api/servicios/:id | Edita uno o más campos | JWT |
 | DELETE | /api/servicios/:id | Elimina un servicio | JWT |
 
-Campos de un servicio: `title`, `category`, `price` (obligatorios) e `image`, `description` (opcionales). Cualquier otro campo se rechaza.
+Campos de un servicio: `title`, `category`, `price` (obligatorios) e `image`, `description`, `hotmart` (link de pago internacional) (opcionales). Cualquier otro campo se rechaza.
 
 ## 🌐 Conectar la página
 En `pages/Servicios/servicios.js`, poné la URL del backend en `API_URL`. Si la API no responde o está vacía, la página sigue usando `servicios.json`.

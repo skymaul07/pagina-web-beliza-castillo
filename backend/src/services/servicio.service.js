@@ -1,6 +1,6 @@
 import * as servicioModel from '../models/servicio.model.js';
 
-const CAMPOS = ['title', 'category', 'price', 'image', 'description'];
+const CAMPOS = ['title', 'category', 'price', 'image', 'description', 'hotmart'];
 
 // Valida los datos y devuelve { datos, error }.
 // Con parcial = true (al editar) los campos son opcionales.
@@ -15,7 +15,7 @@ export const validarServicio = (entrada, parcial = false) => {
   }
 
   const datos = {};
-  for (const campo of ['title', 'category', 'image', 'description']) {
+  for (const campo of ['title', 'category', 'image', 'description', 'hotmart']) {
     if (entrada[campo] === undefined) continue;
     if (typeof entrada[campo] !== 'string' || !entrada[campo].trim()) {
       return { error: `El campo ${campo} debe ser un texto no vacío` };

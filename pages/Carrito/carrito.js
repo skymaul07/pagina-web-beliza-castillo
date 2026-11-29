@@ -95,7 +95,39 @@ document.addEventListener('DOMContentLoaded', () => {
             totalGeneral.textContent = `$${totalAcumulado.toLocaleString('es-AR')}`;
         }
 
+        mostrarPagoInternacional(carrito);
         asignarEventosAcciones();
+    }
+
+
+    // Hotmart cobra un servicio por compra, así que mostramos un link por cada servicio del carrito.
+    // Los links se leen de servicios.json para que siempre estén actualizados.
+    async function mostrarPagoInternacional(carrito) {
+        const bloque = document.getElementById('bloque-internacional');
+        const lista = document.getElementById('lista-internacional');
+        if (!bloque || !lista) return;
+        if (carrito.length === 0) { bloque.style.display = 'none'; return; }
+
+        let catalogo = [];
+        try {
+            catalogo = await (await fetch('../Servicios/servicios.json')).json();
+        } catch (error) {
+            console.error('No se pudo leer servicios.json:', error);
+        }
+
+        lista.innerHTML = carrito.map(item => {
+            const servicio = catalogo.find(s => String(s.id) === String(item.id) || s.title === item.title);
+            const link = servicio?.hotmart;
+            const nombre = item.title || item.titulo || item.nombre || 'Servicio';
+            return `
+                <div class="fila-internacional">
+                    <span>${nombre}</span>
+                    ${link
+                        ? `<a href="${link}" target="_blank" rel="noopener">Pagar</a>`
+                        : `<span class="sin-link">Consultame por WhatsApp</span>`}
+                </div>`;
+        }).join('');
+        bloque.style.display = 'block';
     }
 
     function asignarEventosAcciones() {

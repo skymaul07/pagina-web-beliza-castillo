@@ -94,3 +94,12 @@ test('rutas inexistentes devuelven 404 en JSON', async () => {
   assert.equal(r.status, 404);
   assert.equal(r.json.success, false);
 });
+
+test('todos los servicios de servicios.json pasan la validación (para npm run seed)', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { validarServicio } = await import('../src/services/servicio.service.js');
+  const servicios = JSON.parse(await readFile(new URL('../../pages/Servicios/servicios.json', import.meta.url), 'utf-8'));
+  for (const { id, ...resto } of servicios) {
+    assert.equal(validarServicio(resto).error, undefined, `Servicio ${id}`);
+  }
+});
