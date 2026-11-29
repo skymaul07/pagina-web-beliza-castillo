@@ -684,3 +684,93 @@ ul li a:hover {
     .seccion-destacados { padding: 20px 20px 60px; }
     .destacados-grid { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   MENÚ CON 7 SECCIONES: hamburguesa hasta 1024px y espaciado más compacto
+   ========================================================================== */
+.nav-menu li a {
+    white-space: nowrap;
+}
+
+@media (min-width: 1025px) {
+    .nav-menu {
+        gap: 26px !important;
+    }
+}
+
+@media (min-width: 1200px) {
+    .introduccion {
+        padding-left: 60px;
+        padding-right: 60px;
+    }
+}
+
+@media (min-width: 1440px) {
+    .nav-menu {
+        gap: 40px !important;
+    }
+    .introduccion {
+        padding-left: 150px;
+        padding-right: 150px;
+    }
+}
+
+/* Menú desplegable: con 7 secciones necesita más alto */
+@media (max-width: 768px) {
+    #menu-hamburguesa-check:checked ~ ul.nav-menu {
+        max-height: 450px !important;
+    }
+}
+
+/* Tablets y laptops chicas: mismo menú hamburguesa que en celulares */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .introduccion {
+        flex-direction: row !important;
+        padding: 10px 30px !important;
+        justify-content: space-between !important;
+        position: relative;
+    }
+
+    .menu-hamburguesa-btn {
+        display: block !important;
+        color: white;
+        font-size: 24px;
+        cursor: pointer;
+        z-index: 1005;
+        order: 2;
+    }
+
+    ul.nav-menu {
+        display: block !important;
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        width: 100% !important;
+        background-color: rgba(102, 0, 0, 0.98) !important;
+        margin: 0 !important;
+        max-height: 0 !important;
+        overflow: hidden !important;
+        transition: max-height 0.3s ease-in-out !important;
+        z-index: 1000 !important;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    ul.nav-menu li {
+        text-align: center !important;
+    }
+
+    ul.nav-menu li a {
+        display: block !important;
+        padding: 15px 0 !important;
+        font-size: 18px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    }
+
+    #menu-hamburguesa-check:checked ~ ul.nav-menu {
+        max-height: 450px !important;
+    }
+
+    .introduccion .carrito-contenedor {
+        order: 3;
+    }
+}
