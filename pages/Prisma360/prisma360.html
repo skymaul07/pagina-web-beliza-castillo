@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método PRISMA 360 - Beliza Castillo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../estilos/style.css">
+    <link rel="stylesheet" href="../../estilos/landing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../img/favico.ico">
+</head>
+
+<body>
+    <header style="position: sticky; top: 0; z-index: 10000;">
+        <nav class="introduccion">
+           
+            <!-- Logo a la izquierda -->
+            <a href="../../index.html" class="logo-contenedor">
+                <img src="../../img/Logo%20Blanco.png" alt="Logo Principal" class="logo-img">
+            </a>
+
+            <!-- CHECKBOX OCULTO (Maneja el estado del menú en celulares) -->
+            <input type="checkbox" id="menu-hamburguesa-check">
+            
+            <!-- BOTÓN VISIBLE SÓLO EN CELULARES -->
+            <label for="menu-hamburguesa-check" class="menu-hamburguesa-btn">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+
+            <!-- ENLACES DE NAVEGACIÓN -->
+            <ul class="nav-menu">
+                <li><a href="../../index.html">Inicio</a></li>
+                <li><a href="../Servicios/servicios.html">Servicios</a></li>
+                <li><a href="../Lecturas/lecturas.html">Lecturas</a></li>
+                <li><a href="../Prisma360/prisma360.html" class="active">Prisma 360</a></li>
+                <li><a href="../Publicaciones/publicaciones.html">Publicaciones</a></li>
+                <li><a href="../Meditaciones/meditaciones.html">Meditaciones</a></li>
+                <li><a href="../Contacto/contacto.html">Contacto</a></li>
+            </ul>
+
+            <!-- Carrito a la derecha -->
+            <div class="carrito-contenedor">
+                <a href="../Carrito/Carrito.html" style="position: relative; display: inline-block; padding: 5px;">
+                    <i class="fa-solid fa-cart-arrow-down" style="font-size: 18px; color: white;"></i>
+                    <span id="contador-carrito" class="carrito-badge" style="display: none;">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="landing">
+        <section class="landing-hero">
+            <div class="contenedor">
+                <a class="usuario" href="https://instagram.com/belizametodoprisma360" target="_blank">@belizametodoprisma360</a>
+                <h1>Método PRISMA 360</h1>
+                <p><strong>Una luz para cada etapa de tu duelo amoroso.</strong><br>Un viaje compasivo de 4 sesiones para destrabar lo que te mantiene atada al pasado y abrirte a un amor sano.</p>
+                <div class="etiquetas"><span>4 sesiones 1:1</span><span>Online</span><span>Personalizado</span></div>
+                <a href="https://wa.me/5491125095469?text=Hola%20Beliza%2C%20quiero%20reservar%20mi%20proceso%20de%204%20sesiones%20del%20M%C3%A9todo%20PRISMA%20360" class="btn-whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i> Quiero mi proceso</a>
+            </div>
+        </section>
+
+        <section>
+            <div class="contenedor">
+                <span class="subtitulo">¿Te identificás?</span>
+                <h2>Quizás te está pasando esto</h2>
+                <ul class="lista-check">
+                    <li>Terminó la relación, pero seguís atada a lo que pudo ser.</li>
+                    <li>Te sentís paralizada y no lográs soltar el apego.</li>
+                    <li>Volvés una y otra vez al mismo bucle de pensamientos y angustia.</li>
+                    <li>Querés abrirte a un amor sano, pero necesitás recuperar tu seguridad.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section style="background: white;">
+            <div class="contenedor">
+                <span class="subtitulo">Por qué se llama PRISMA</span>
+                <h2>Un prisma separa la luz en partes.<br>Este método separa tu duelo en capas.</h2>
+                <p class="intro" style="margin-top: 25px;">Cuando intentamos saltarnos etapas (distraernos, “ser fuertes” o empezar otro vínculo de inmediato) el dolor no desaparece: se esconde. Y reaparece como nostalgia, ansiedad, recaídas o repitiendo las mismas historias de amor.</p>
+                <p class="intro" style="margin-top: 15px;">Acá vivís cada etapa en su momento. Primero entendés, luego ordenás, después liberás y al final integrás. Cada sesión prepara a la siguiente, y por eso el proceso funciona como un camino completo.</p>
+                <div class="landing-hero etiquetas" style="background: none; margin-top: 25px;"><span style="border-color: #d4af37; color: #660000;">Mente</span><span style="border-color: #d4af37; color: #660000;">Historia</span><span style="border-color: #d4af37; color: #660000;">Cuerpo</span><span style="border-color: #d4af37; color: #660000;">Futuro</span></div>
+            </div>
+        </section>
+
+        <section>
+            <div class="contenedor">
+                <span class="subtitulo">El camino</span>
+                <h2>4 sesiones, un solo regreso a vos</h2>
+                <div class="grilla">
+                    <div class="tarjeta">
+                        <span class="marca">Sesión 1 · Tarot Evolutivo</span>
+                        <h3>Claridad</h3>
+                        <p>Usamos el Tarot Evolutivo como espejo para soltar la ilusión que te mantiene atada al pasado.</p>
+                        <p class="resuelve"><strong>Resuelve:</strong> la fantasía de lo que pudo ser y la espera de que algo cambie.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <span class="marca">Sesión 2 · Historia familiar</span>
+                        <h3>Ordenar y Soltar</h3>
+                        <p>Con figuras sobre la mesa, miramos tu historia familiar para devolver las cargas y patrones dolorosos que heredaste.</p>
+                        <p class="resuelve"><strong>Resuelve:</strong> los patrones y cargas heredadas que se repiten en tus vínculos.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <span class="marca">Sesión 3 · Movimiento desde tu silla</span>
+                        <h3>Liberación Física</h3>
+                        <p>A través de movimientos muy simples desde tu silla, ayudamos a tu sistema nervioso a expulsar la angustia reprimida.</p>
+                        <p class="resuelve"><strong>Resuelve:</strong> la angustia, la tensión y el nudo que sentís en el cuerpo.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <span class="marca">Sesión 4 · Integración</span>
+                        <h3>Nueva Dirección</h3>
+                        <p>Integramos el alivio en tu cuerpo para que recuperes tu seguridad y hagas espacio real para un vínculo que sea refugio.</p>
+                        <p class="resuelve"><strong>Resuelve:</strong> la inseguridad y el miedo a volver a abrirte al amor.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: white;">
+            <div class="contenedor">
+                <span class="subtitulo">Beneficios</span>
+                <h2>Lo que este proceso te ayuda a lograr</h2>
+                <div class="grilla">
+                    <div class="tarjeta"><h3>Mente en calma</h3><p>Dejás de rumiar y de esperar respuestas del pasado.</p></div>
+                    <div class="tarjeta"><h3>Alivio en el cuerpo</h3><p>Soltás la angustia que estaba guardada.</p></div>
+                    <div class="tarjeta"><h3>Menos apego</h3><p>Ves el vínculo como fue, no como lo soñaste.</p></div>
+                    <div class="tarjeta"><h3>Tus patrones, claros</h3><p>Comprendés qué historia se repite y cómo cortarla.</p></div>
+                    <div class="tarjeta"><h3>Seguridad renovada</h3><p>Recuperás tu valor y tu confianza en vos.</p></div>
+                    <div class="tarjeta"><h3>Espacio para amar sano</h3><p>Te preparás para un vínculo que sea refugio.</p></div>
+                </div>
+                <p class="intro" style="margin-top: 35px;"><em>No tenés que transitar este peso sola ni quedarte estancada en el mismo bucle.</em></p>
+            </div>
+        </section>
+
+        <section>
+            <div class="contenedor">
+                <span class="subtitulo">Tu inversión</span>
+                <h2>Proceso completo de 4 sesiones</h2>
+                <div class="grilla" style="max-width: 420px; margin-left: auto; margin-right: auto;">
+                    <div class="tarjeta destacada">
+                        <span class="marca">Método PRISMA 360 · 1:1</span>
+                        <ul class="lista-check" style="margin-top: 0;">
+                            <li>4 sesiones individuales</li>
+                            <li>Atención personalizada y seguimiento</li>
+                            <li>Ejercicios guiados</li>
+                            <li>Bitácora emocional</li>
+                        </ul>
+                        <div class="precio" style="margin-top: 20px;">$200.000 ARS<small>USD 200 · €200</small></div>
+                        <a href="https://wa.me/5491125095469?text=Hola%20Beliza%2C%20quiero%20reservar%20mi%20proceso%20de%204%20sesiones%20del%20M%C3%A9todo%20PRISMA%20360" class="btn-whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i> Reservar mi proceso</a>
+                    </div>
+                </div>
+                <p class="pagos"><i class="fa-solid fa-handshake"></i> Mercado Pago <i class="fa-brands fa-paypal"></i> PayPal</p>
+            </div>
+        </section>
+
+        <section style="background: white;">
+            <div class="contenedor">
+                <span class="subtitulo">Preguntas frecuentes</span>
+                <h2>Antes de reservar</h2>
+                <div class="faq">
+                <details><summary>¿Para quién es el Método PRISMA 360?</summary><p>Para mujeres que atravesaron una ruptura y se sienten estancadas en el duelo amoroso, y quieren recuperar su paz para abrirse a un amor sano.</p></details>
+                <details><summary>¿Por qué son 4 sesiones y no una sola?</summary><p>Porque cada sesión trabaja una etapa distinta (mente, historia, cuerpo y futuro) y prepara a la siguiente. Vivir el proceso completo ayuda a que el alivio se integre y se sostenga.</p></details>
+                <details><summary>¿Cómo son las sesiones?</summary><p>Son individuales y online. Coordinamos día y horario por WhatsApp.</p></details>
+                <details><summary>¿Cómo reservo y pago?</summary><p>Escribime por WhatsApp, elegí tu fecha y te comparto los datos para realizar el pago en pesos, dólares o euros.</p></details>
+                </div>
+            </div>
+        </section>
+
+        <section class="llamado-final">
+            <div class="contenedor">
+                <h2>Es tu momento de recuperar tu paz y elegirte</h2>
+                <p>Reservá tu proceso de 4 sesiones. Me encantará acompañarte.<br>Lic. Beliza Castillo · Coach Life · Método PRISMA 360</p>
+                <a href="https://wa.me/5491125095469?text=Hola%20Beliza%2C%20quiero%20reservar%20mi%20proceso%20de%204%20sesiones%20del%20M%C3%A9todo%20PRISMA%20360" class="btn-whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i> Reservar por WhatsApp</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-sitio">
+        <div class="footer-contenido">
+            <div class="footer-logo-bloque">
+                <img src="../../img/Logo%20Blanco.png" alt="Logo Beliza" class="footer-logo">
+                <p>Acompañamiento holístico y sistémico para tu evolución.</p>
+            </div>
+           
+            <div class="footer-redes-bloque">
+                <h4>Conectemos</h4>
+                <div class="redes-iconos">
+                    <a href="https://www.instagram.com/belizatarotycoaching" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/belizatarotycoaching" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@belizatarotycoaching" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://youtube.com/@belizatarotycoaching" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2026 Beliza Castillo. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/5491125095469" class="whatsapp-float" target="_blank" aria-label="WhatsApp Flotante">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contador = document.getElementById('contador-carrito');
+            if (contador) {
+                const carrito = JSON.parse(localStorage.getItem('carritoDeCompras')) || [];
+                contador.textContent = carrito.reduce((acc, prod) => acc + prod.cantidad, 0);
+            }
+        });
+    </script>
+</body>
+</html>

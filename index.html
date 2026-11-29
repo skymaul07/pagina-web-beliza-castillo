@@ -33,6 +33,8 @@
             <ul class="nav-menu">
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="pages/Servicios/servicios.html">Servicios</a></li>
+                <li><a href="pages/Lecturas/lecturas.html">Lecturas</a></li>
+                <li><a href="pages/Prisma360/prisma360.html">Prisma 360</a></li>
                 <li><a href="pages/Publicaciones/publicaciones.html">Publicaciones</a></li>
                 <li><a href="pages/Meditaciones/meditaciones.html">Meditaciones</a></li>
                 <li><a href="pages/Contacto/contacto.html">Contacto</a></li>
@@ -53,7 +55,10 @@
         <div class="hero-content" style="text-align: left; max-width: 550px; margin-left: 0; margin-right: auto;">
             <h1 style="font-size: 55px; font-weight: 700; text-shadow: 0 3px 10px rgba(0,0,0,0.6); margin-top: 0px; margin-bottom: 5px;">Beliza Castillo</h1>
             <p style="font-size: 24px; font-weight: 400; letter-spacing: 2px; text-shadow: 0 2px 8px rgba(0,0,0,0.6); margin-top: 0px; margin-bottom: 35px;">Tarot y Coaching</p>
-            <a href="pages/Servicios/servicios.html" class="btn-principal">Ver Servicios</a>
+            <div class="hero-botones">
+                <a href="pages/Servicios/servicios.html" class="btn-principal">Ver Servicios</a>
+                <a href="pages/Contacto/contacto.html" class="btn-secundario">Contáctame</a>
+            </div>
         </div>
     </section>
 
@@ -67,6 +72,16 @@
             </div>
         </div>
     </main>
+
+    <!-- SERVICIOS DESTACADOS (se cargan desde pages/Servicios/servicios.json) -->
+    <section class="seccion-destacados">
+        <h2>Mis servicios</h2>
+        <hr class="linea-decorativa">
+        <div id="servicios-destacados" class="destacados-grid"></div>
+        <div class="destacados-accion">
+            <a href="pages/Servicios/servicios.html" class="btn-principal">Ver todos los servicios</a>
+        </div>
+    </section>
 
     <section class="banner-parallax">
         <a href="pages/Contacto/contacto.html" class="enlace-reserva-invisible" title="Reservar Sesión"></a>
@@ -135,6 +150,22 @@
             if (contador) {
                 const carrito = JSON.parse(localStorage.getItem('carritoDeCompras')) || [];
                 contador.textContent = carrito.reduce((acc, prod) => acc + prod.cantidad, 0);
+            }
+
+            // Servicios destacados en el inicio
+            const grid = document.getElementById('servicios-destacados');
+            if (grid) {
+                fetch('pages/Servicios/servicios.json')
+                    .then(r => r.json())
+                    .then(servicios => {
+                        grid.innerHTML = servicios.map(s => `
+                            <a class="destacado-card" href="pages/Servicios/servicios.html">
+                                <img src="${s.image.replace('../../', '')}" alt="${s.title}" loading="lazy">
+                                <h3>${s.title}</h3>
+                                <p class="destacado-precio">$${s.price.toLocaleString('es-AR')}</p>
+                            </a>`).join('');
+                    })
+                    .catch(err => console.error('No se pudieron cargar los servicios:', err));
             }
         });
     </script>

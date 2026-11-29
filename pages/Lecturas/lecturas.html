@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecturas de Tarot Online - Beliza Castillo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../estilos/style.css">
+    <link rel="stylesheet" href="../../estilos/landing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../img/favico.ico">
+</head>
+
+<body>
+    <header style="position: sticky; top: 0; z-index: 10000;">
+        <nav class="introduccion">
+           
+            <!-- Logo a la izquierda -->
+            <a href="../../index.html" class="logo-contenedor">
+                <img src="../../img/Logo%20Blanco.png" alt="Logo Principal" class="logo-img">
+            </a>
+
+            <!-- CHECKBOX OCULTO (Maneja el estado del menú en celulares) -->
+            <input type="checkbox" id="menu-hamburguesa-check">
+            
+            <!-- BOTÓN VISIBLE SÓLO EN CELULARES -->
+            <label for="menu-hamburguesa-check" class="menu-hamburguesa-btn">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+
+            <!-- ENLACES DE NAVEGACIÓN -->
+            <ul class="nav-menu">
+                <li><a href="../../index.html">Inicio</a></li>
+                <li><a href="../Servicios/servicios.html">Servicios</a></li>
+                <li><a href="../Lecturas/lecturas.html" class="active">Lecturas</a></li>
+                <li><a href="../Prisma360/prisma360.html">Prisma 360</a></li>
+                <li><a href="../Publicaciones/publicaciones.html">Publicaciones</a></li>
+                <li><a href="../Meditaciones/meditaciones.html">Meditaciones</a></li>
+                <li><a href="../Contacto/contacto.html">Contacto</a></li>
+            </ul>
+
+            <!-- Carrito a la derecha -->
+            <div class="carrito-contenedor">
+                <a href="../Carrito/Carrito.html" style="position: relative; display: inline-block; padding: 5px;">
+                    <i class="fa-solid fa-cart-arrow-down" style="font-size: 18px; color: white;"></i>
+                    <span id="contador-carrito" class="carrito-badge" style="display: none;">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="landing">
+        <section class="landing-hero">
+            <div class="contenedor">
+                <a class="usuario" href="https://instagram.com/belizatarotycoaching" target="_blank">@belizatarotycoaching</a>
+                <h1>Lecturas de tarot online<br>¿Qué te está dando vueltas?</h1>
+                <p>Salí de la duda con alivio, claridad y un camino concreto para avanzar con seguridad.</p>
+                <a href="#lecturas" class="btn-principal">Elegir mi lectura</a>
+            </div>
+        </section>
+
+        <section>
+            <div class="contenedor">
+                <span class="subtitulo">Primero, conóceme</span>
+                <h2>Empezá con la Lectura Flash</h2>
+                <p class="intro">Es tu primera puerta para sentir cómo trabajo: una pregunta, una respuesta clara y personal, en menos de 24 horas.</p>
+            </div>
+        </section>
+
+        <section id="lecturas" style="padding-top: 0;">
+            <div class="contenedor">
+                <span class="subtitulo">Lecturas online</span>
+                <h2>Elegí tu lectura</h2>
+                <div class="grilla">
+                    <div class="tarjeta">
+                        <span class="marca">Empezá aquí</span>
+                        <h3>Lectura Flash</h3>
+                        <p><strong>Tu primera claridad.</strong> Una pregunta concreta, una respuesta clara y personalizada en audio, en menos de 24 horas.</p>
+                        <div class="precio">ARS $15.000<small>USD 15</small></div>
+                        <a href="https://wa.me/5491166180304?text=Hola%20Beliza%2C%20quiero%20reservar%20la%20Lectura%20Flash" class="btn-whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i> Reservar mi Flash</a>
+                    </div>
+                    <div class="tarjeta">
+                        <span class="marca">Más completa</span>
+                        <h3>Lectura Express</h3>
+                        <p><strong>Tres preguntas, más paz mental.</strong> Cuando varias dudas te quitan la calma, respondo tres preguntas con profundidad en audios personalizados.</p>
+                        <div class="precio">ARS $30.000<small>USD 30</small></div>
+                        <a href="https://wa.me/5491166180304?text=Hola%20Beliza%2C%20quiero%20reservar%20la%20Lectura%20Express" class="btn-whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i> Reservar mi Express</a>
+                    </div>
+                    <div class="tarjeta destacada">
+                        <span class="marca">Sesión en vivo · La más elegida</span>
+                        <h3>Lectura 360</h3>
+                        <p><strong>Tu mirada completa.</strong> Una sesión en vivo de 60 minutos para ver el panorama de tu momento. Salís con claridad, un camino concreto y la confianza de decidir.</p>
+                        <div class="precio">ARS $45.000<small>USD 45</small></div>
+                        <a href="https://wa.me/5491166180304?text=Hola%20Beliza%2C%20quiero%20reservar%20la%20Lectura%20360" class="btn-whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i> Reservar Lectura 360</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: white;">
+            <div class="contenedor">
+                <span class="subtitulo">Lo que vas a sentir</span>
+                <h2>Al terminar tu lectura</h2>
+                <div class="grilla">
+                    <div class="tarjeta"><h3>Alivio</h3><p>Soltás el peso de la duda.</p></div>
+                    <div class="tarjeta"><h3>Claridad</h3><p>Ves con honestidad lo que está pasando.</p></div>
+                    <div class="tarjeta"><h3>Confianza</h3><p>Decidís con seguridad, sin miedo a equivocarte.</p></div>
+                    <div class="tarjeta"><h3>Dirección</h3><p>Salís sabiendo qué hacer y por dónde seguir.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="contenedor">
+                <span class="subtitulo">Paso a paso</span>
+                <h2>Así de simple</h2>
+                <div class="grilla pasos">
+                    <div class="tarjeta"><h3>Elegís tu lectura</h3><p>Flash, Express o 360, según lo que necesitás.</p></div>
+                    <div class="tarjeta"><h3>Me escribís por WhatsApp</h3><p>Me contás tu tema y coordinamos.</p></div>
+                    <div class="tarjeta"><h3>Pagás</h3><p>Mercado Pago (Argentina) o PayPal (desde fuera de Argentina).</p></div>
+                    <div class="tarjeta"><h3>Recibís tu respuesta</h3><p>Por audio de WhatsApp o videollamada, según el servicio.</p></div>
+                </div>
+                <p class="pagos"><i class="fa-solid fa-handshake"></i> Mercado Pago <i class="fa-brands fa-paypal"></i> PayPal</p>
+            </div>
+        </section>
+
+        <section style="background: white;">
+            <div class="contenedor">
+                <span class="subtitulo">Preguntas frecuentes</span>
+                <h2>Todo lo que querés saber</h2>
+                <div class="faq">
+                <details><summary>¿Qué diferencia hay entre la Flash, la Express y la 360?</summary><p>La Flash responde una pregunta concreta en audio. La Express profundiza en tres preguntas para cuando varias situaciones te preocupan a la vez. La 360 es una sesión en vivo de una hora que te da un panorama completo y un camino claro. Si no sabés cuál elegir, escribime tu tema y te oriento.</p></details>
+                <details><summary>¿Qué te diferencia de otras tarotistas?</summary><p>Soy Coach Life, Orientadora y Tarotista Profesional. El tarot me sirve como espejo, y el acompañamiento como coach y orientadora te ayuda a convertir lo que descubrís en decisiones y pasos concretos.</p></details>
+                <details><summary>¿Cómo funciona la atención?</summary><p>Cuando me escribís, coordinamos tu lectura y me contás el tema que querés aclarar. Cada respuesta se prepara para tu caso, con atención directa y personal.</p></details>
+                <details><summary>¿Cómo pago desde Argentina y desde otros países?</summary><p>Desde Argentina podés pagar por Mercado Pago. Desde fuera de Argentina, por PayPal. Te comparto los datos al confirmar tu reserva.</p></details>
+                <details><summary>¿Las lecturas online funcionan igual que las presenciales?</summary><p>Sí. Se realizan online, por audio de WhatsApp o videollamada según el servicio. Solo necesitás un lugar tranquilo, y muchas personas lo prefieren porque lo reciben desde su casa, a su ritmo y con privacidad.</p></details>
+                <details><summary>¿Necesito llegar con una pregunta definida?</summary><p>No es obligatorio. Si la tenés, la lectura será más precisa. Si no, contame qué sentís o qué situación te preocupa, y juntas la formulamos antes de consultar las cartas.</p></details>
+                </div>
+            </div>
+        </section>
+
+        <section class="llamado-final">
+            <div class="contenedor">
+                <h2>¿Cuál te resuena hoy?</h2>
+                <p>Lic. Beliza Castillo · Coach Life · Orientadora · Tarotista Profesional</p>
+                <a href="https://wa.me/5491166180304?text=Hola%20Beliza%2C%20quiero%20reservar%20una%20lectura%20online.%20Mi%20tema%20es%3A%20" class="btn-whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i> Escribime por WhatsApp</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-sitio">
+        <div class="footer-contenido">
+            <div class="footer-logo-bloque">
+                <img src="../../img/Logo%20Blanco.png" alt="Logo Beliza" class="footer-logo">
+                <p>Acompañamiento holístico y sistémico para tu evolución.</p>
+            </div>
+           
+            <div class="footer-redes-bloque">
+                <h4>Conectemos</h4>
+                <div class="redes-iconos">
+                    <a href="https://www.instagram.com/belizatarotycoaching" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/belizatarotycoaching" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.tiktok.com/@belizatarotycoaching" target="_blank" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://youtube.com/@belizatarotycoaching" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2026 Beliza Castillo. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/5491166180304" class="whatsapp-float" target="_blank" aria-label="WhatsApp Flotante">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const contador = document.getElementById('contador-carrito');
+            if (contador) {
+                const carrito = JSON.parse(localStorage.getItem('carritoDeCompras')) || [];
+                contador.textContent = carrito.reduce((acc, prod) => acc + prod.cantidad, 0);
+            }
+        });
+    </script>
+</body>
+</html>
