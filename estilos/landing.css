@@ -1,0 +1,278 @@
+/* ==========================================================================
+   PÁGINAS DE PROPUESTA (Lecturas y Prisma 360)
+   ========================================================================== */
+.landing {
+    font-family: 'Poppins', sans-serif;
+    color: #444;
+    background-color: #fcfcfc;
+}
+
+.landing section {
+    padding: 70px 20px;
+}
+
+.landing .contenedor {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.landing h2 {
+    color: #660000;
+    font-size: 30px;
+    text-align: center;
+    margin: 0;
+}
+
+.landing .subtitulo {
+    display: block;
+    text-align: center;
+    color: #b08d2c;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.landing .intro {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: center;
+    line-height: 1.8;
+}
+
+/* Portada */
+.landing-hero {
+    background: linear-gradient(135deg, #660000 0%, #3d0000 100%);
+    color: white;
+    text-align: center;
+}
+
+.landing-hero .usuario {
+    color: #d4af37;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.landing-hero h1 {
+    font-size: 46px;
+    margin: 15px 0 10px;
+    line-height: 1.2;
+}
+
+.landing-hero p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    font-size: 18px;
+    line-height: 1.7;
+    opacity: 0.95;
+}
+
+.landing-hero .etiquetas {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.landing-hero .etiquetas span {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    padding: 5px 16px;
+    font-size: 14px;
+}
+
+/* Grillas de tarjetas */
+.grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.tarjeta {
+    background: white;
+    border-radius: 16px;
+    padding: 30px 25px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta h3 {
+    color: #660000;
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.tarjeta p {
+    line-height: 1.7;
+    margin: 0 0 15px;
+    flex-grow: 1;
+}
+
+.tarjeta .marca {
+    align-self: flex-start;
+    background: #f7eed3;
+    color: #7a5d0f;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.tarjeta .resuelve {
+    font-size: 14px;
+    color: #666;
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+}
+
+.tarjeta .precio {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 18px;
+}
+
+.tarjeta .precio small {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: #888;
+}
+
+.tarjeta.destacada {
+    border: 2px solid #d4af37;
+}
+
+/* Listas con viñeta */
+.lista-check {
+    list-style: none;
+    padding: 0;
+    max-width: 650px;
+    margin: 30px auto 0;
+}
+
+.lista-check li {
+    padding: 12px 0 12px 34px;
+    position: relative;
+    border-bottom: 1px solid #eee;
+    line-height: 1.6;
+}
+
+.lista-check li::before {
+    content: "✦";
+    position: absolute;
+    left: 6px;
+    color: #d4af37;
+}
+
+/* Pasos numerados */
+.pasos {
+    counter-reset: paso;
+}
+
+.pasos .tarjeta {
+    position: relative;
+    padding-top: 45px;
+}
+
+.pasos .tarjeta::before {
+    counter-increment: paso;
+    content: counter(paso);
+    position: absolute;
+    top: -18px;
+    left: 25px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #660000;
+    color: white;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Preguntas frecuentes */
+.faq {
+    max-width: 800px;
+    margin: 40px auto 0;
+}
+
+.faq details {
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.faq summary {
+    cursor: pointer;
+    padding: 18px 22px;
+    font-weight: 600;
+    color: #333;
+}
+
+.faq details p {
+    padding: 0 22px 18px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* Llamado final */
+.llamado-final {
+    background: #660000;
+    color: white;
+    text-align: center;
+}
+
+.landing .llamado-final h2 {
+    color: white;
+}
+
+.llamado-final p {
+    margin: 15px auto 30px;
+    max-width: 600px;
+}
+
+.landing .pagos {
+    text-align: center;
+    margin-top: 30px;
+    color: #666;
+}
+
+.landing .pagos i {
+    font-size: 30px;
+    margin: 0 10px;
+    color: #660000;
+    vertical-align: middle;
+}
+
+.btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #d4af37;
+    color: #1a1a1a;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    align-self: center;
+}
+
+.btn-whatsapp:hover {
+    background-color: #f1c40f;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    .landing section { padding: 50px 18px; }
+    .landing-hero h1 { font-size: 32px; }
+    .landing h2 { font-size: 24px; }
+}

@@ -562,7 +562,7 @@ ul li a:hover {
 .nav-menu {
     display: flex;
     list-style: none;
-    gap: 40px; /* Ajustá este valor para dar más o menos aire entre todos los items */
+    gap: 28px; /* Ajustá este valor para dar más o menos aire entre todos los items */
     margin: 0 auto; /* Centra el bloque del menú */
     padding: 0;
 }
@@ -583,4 +583,104 @@ ul li a:hover {
 
 .nav-menu li a:hover {
     color: #ffcc00;
+}
+/* ==========================================================================
+   BOTONES DEL HERO (Ver Servicios + Contáctame)
+   ========================================================================== */
+.hero-botones {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-secundario {
+    display: inline-block;
+    color: white;
+    border: 2px solid white;
+    padding: 10px 33px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-secundario:hover {
+    background-color: white;
+    color: #660000;
+    transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   SERVICIOS DESTACADOS EN EL INICIO
+   ========================================================================== */
+.seccion-destacados {
+    background-color: #fcfcfc;
+    padding: 20px 40px 70px;
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+    z-index: 3;
+    text-align: center;
+}
+
+.seccion-destacados h2 {
+    color: #660000;
+    font-size: 32px;
+    margin: 0;
+}
+
+.destacados-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.destacado-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.destacado-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.destacado-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.destacado-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 15px 15px 5px;
+    flex-grow: 1;
+}
+
+.destacado-precio {
+    color: #660000;
+    font-weight: 700;
+    margin: 0 15px 18px;
+}
+
+.destacados-accion {
+    margin-top: 40px;
+}
+
+@media (max-width: 1000px) {
+    .destacados-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 500px) {
+    .seccion-destacados { padding: 20px 20px 60px; }
+    .destacados-grid { grid-template-columns: 1fr; }
 }
