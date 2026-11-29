@@ -4,6 +4,7 @@ import cors from 'cors';
 import authRouter from './routes/auth.routes.js';
 import serviciosRouter from './routes/servicios.routes.js';
 import contactoRouter from './routes/contacto.routes.js';
+import pedidosRouter from './routes/pedidos.routes.js';
 
 export const createApp = () => {
   const app = express();
@@ -31,6 +32,7 @@ export const createApp = () => {
   app.use('/auth', authRouter);
   app.use('/api/servicios', serviciosRouter);
   app.use('/api/contacto', contactoRouter);
+  app.use('/api/pedidos', pedidosRouter);
 
   // ==========================================
   // 404

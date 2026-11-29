@@ -46,13 +46,26 @@ backend/
 | GET | /api/contacto | Lista los mensajes (más nuevos primero) con `sinLeer` | JWT |
 | PATCH | /api/contacto/:id | Marca leído (`{ "leido": true }`) o no leído | JWT |
 | DELETE | /api/contacto/:id | Elimina un mensaje | JWT |
+| POST | /api/pedidos | Crea el pedido y devuelve el link de pago de Mercado Pago (máx. 10 cada 15 min por IP) | Público |
+| POST | /api/pedidos/webhook | Aviso de Mercado Pago cuando cambia un pago | Firma de Mercado Pago |
+| GET | /api/pedidos | Lista los pedidos (más nuevos primero) | JWT |
+| GET | /api/pedidos/:id | Un pedido | JWT |
+| PATCH | /api/pedidos/:id | Cambia el estado (`{ "estado": "completado" }`) | JWT |
 
 Campos de un servicio: `title`, `category`, `price` (obligatorios) e `image`, `description`, `hotmart` (link de pago internacional) (opcionales). Cualquier otro campo se rechaza.
 
 Campos de un mensaje: `nombre`, `email`, `mensaje` (obligatorios) y `telefono`, `servicio` (opcionales). El campo oculto `sitio_web` es una trampa para bots: si viene completo, el mensaje no se guarda.
 
+## 💳 Pedidos y Mercado Pago
+1. El carrito manda solo los ids y cantidades, más nombre y email. **El servidor pone los nombres y precios desde la base**, así nadie puede pagar menos cambiando el precio en el navegador.
+2. Se guarda el pedido como `pendiente` y se crea el pago en Mercado Pago (Checkout Pro). La persona paga ahí y vuelve al carrito con un aviso.
+3. Mercado Pago avisa a `/api/pedidos/webhook`. El servidor consulta el pago directamente a Mercado Pago y marca el pedido `pagado`, `rechazado`, `devuelto` o `revisar` (si el monto no coincide).
+4. Vos podés marcarlo `completado` cuando hiciste la sesión.
+
+Para activarlo: cargá `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`, `FRONTEND_URL` y `BACKEND_URL` en Render. En tu aplicación de Mercado Pago, configurá el webhook con la URL `https://tu-api.onrender.com/api/pedidos/webhook` y el evento **Pagos**. Probá primero con las credenciales de prueba.
+
 ## 🌐 Conectar la página
-En `js/config.js`, poné la URL del backend en `API_URL`. Mientras esté vacía, Servicios usa `servicios.json` y el formulario de Contacto sigue enviando por Formspree.
+En `js/config.js`, poné la URL del backend en `API_URL`. Mientras esté vacía, Servicios usa `servicios.json`, el formulario de Contacto sigue enviando por Formspree y "Proceder al Pago" manda el pedido por WhatsApp.
 
 ## 🚀 Deploy en Render
 - Root Directory: `backend`
