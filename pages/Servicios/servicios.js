@@ -1,6 +1,6 @@
 // URL del backend (carpeta backend/). Dejala vacía para usar solo el JSON local.
 // Ejemplo cuando esté en Render: 'https://tu-api.onrender.com'
-const API_URL = '';
+const API_URL = window.BELIZA_API_URL || '';
 
 // Pide los servicios a la API; si no responde o no tiene datos, usa servicios.json
 async function obtenerServicios() {

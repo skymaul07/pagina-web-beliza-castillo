@@ -18,6 +18,17 @@ mock.module('../src/models/servicio.model.js', {
   }
 });
 
+const mensajes = new Map();
+mock.module('../src/models/mensaje.model.js', {
+  namedExports: {
+    createMensaje: async (d) => { const id = 'm' + (siguienteId++); mensajes.set(id, d); return { id, ...d }; },
+    getMensajes: async () => [...mensajes.entries()].map(([id, d]) => ({ id, ...d })).reverse(),
+    getMensajeById: async (id) => (mensajes.has(id) ? { id, ...mensajes.get(id) } : null),
+    updateMensaje: async (id, d) => { mensajes.set(id, { ...mensajes.get(id), ...d }); },
+    deleteMensaje: async (id) => { mensajes.delete(id); }
+  }
+});
+
 process.env.JWT_SECRET_KEY = 'clave-de-prueba';
 process.env.ADMIN_EMAIL = 'admin@prueba.test';
 process.env.ADMIN_PASSWORD_HASH = await bcrypt.hash('clave-correcta', 4);
@@ -102,4 +113,46 @@ test('todos los servicios de servicios.json pasan la validación (para npm run s
   for (const { id, ...resto } of servicios) {
     assert.equal(validarServicio(resto).error, undefined, `Servicio ${id}`);
   }
+});
+
+test('contacto: valida los campos y guarda el mensaje', async () => {
+  assert.equal((await pedir('POST', '/api/contacto', { body: { nombre: 'Ana' } })).status, 400);
+  assert.equal((await pedir('POST', '/api/contacto', { body: { nombre: 'Ana', email: 'no-es-email', mensaje: 'Hola' } })).status, 400);
+  assert.equal((await pedir('POST', '/api/contacto', { body: { nombre: 'Ana', email: 'ana@x.test', mensaje: 'x'.repeat(3001) } })).status, 400);
+
+  const ok = await pedir('POST', '/api/contacto', { body: { nombre: ' Ana ', email: 'ana@x.test', mensaje: 'Quiero una lectura' } });
+  assert.equal(ok.status, 201);
+  const guardado = [...mensajes.values()].at(-1);
+  assert.equal(guardado.nombre, 'Ana');
+  assert.equal(guardado.leido, false);
+});
+
+test('contacto: el campo trampa para bots no guarda nada', async () => {
+  const antes = mensajes.size;
+  const r = await pedir('POST', '/api/contacto', { body: { nombre: 'Bot', email: 'bot@x.test', mensaje: 'spam', sitio_web: 'http://spam' } });
+  assert.equal(r.status, 201);
+  assert.equal(mensajes.size, antes);
+});
+
+test('contacto: frena envíos repetidos con 429', async () => {
+  let ultimo;
+  for (let i = 0; i < 6; i++) {
+    ultimo = await pedir('POST', '/api/contacto', { body: { nombre: 'Ana', email: 'ana@x.test', mensaje: 'Hola ' + i } });
+  }
+  assert.equal(ultimo.status, 429);
+});
+
+test('contacto: solo la administradora lee, marca y borra mensajes', async () => {
+  assert.equal((await pedir('GET', '/api/contacto')).status, 401);
+  const token = await login();
+  const lista = await pedir('GET', '/api/contacto', { token });
+  assert.equal(lista.status, 200);
+  assert.ok(lista.json.count >= 1);
+  const id = lista.json.data[0].id;
+
+  assert.equal((await pedir('PATCH', `/api/contacto/${id}`, { token, body: { leido: true } })).status, 200);
+  assert.equal(mensajes.get(id).leido, true);
+  assert.equal((await pedir('PATCH', '/api/contacto/nada', { token, body: {} })).status, 404);
+  assert.equal((await pedir('DELETE', `/api/contacto/${id}`, { token })).status, 200);
+  assert.equal(mensajes.has(id), false);
 });
