@@ -64,7 +64,7 @@ ul li a:hover {
 .hero-parallax {
     position: relative;
     height: 75vh; 
-    background-image: url('https://info.belizacastillo.com/wp-content/uploads/2026/01/Copia-de-3.jpg'); 
+    background-image: url('../img/portada.jpg'); 
     background-attachment: fixed; 
     background-position: center top; 
     background-repeat: no-repeat;
