@@ -3,9 +3,12 @@ import cors from 'cors';
 
 import authRouter from './routes/auth.routes.js';
 import serviciosRouter from './routes/servicios.routes.js';
+import contactoRouter from './routes/contacto.routes.js';
 
 export const createApp = () => {
   const app = express();
+  // Render pone un proxy delante: así req.ip es la IP real del visitante (para el límite de envíos)
+  app.set('trust proxy', 1);
 
   // ==========================================
   // MIDDLEWARES GLOBALES
@@ -16,7 +19,7 @@ export const createApp = () => {
     .filter(Boolean);
   // Si no hay orígenes configurados, se permite cualquiera (útil en desarrollo)
   app.use(cors(origins.length ? { origin: origins } : {}));
-  app.use(express.json());
+  app.use(express.json({ limit: '20kb' }));
 
   // ==========================================
   // RUTAS
@@ -27,6 +30,7 @@ export const createApp = () => {
 
   app.use('/auth', authRouter);
   app.use('/api/servicios', serviciosRouter);
+  app.use('/api/contacto', contactoRouter);
 
   // ==========================================
   // 404

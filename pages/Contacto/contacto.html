@@ -134,7 +134,7 @@
             <h2>Enviame tu consulta</h2>
             <hr class="linea-formulario">
             
-            <form action="https://formspree.io/f/xpqvzwog" method="POST">
+            <form id="form-contacto" action="https://formspree.io/f/xpqvzwog" method="POST">
                 <div class="grupo-campo">
                     <label for="nombre">Nombre Completo</label>
                     <input type="text" id="nombre" name="name" required placeholder="Escribí tu nombre">
@@ -150,7 +150,14 @@
                     <textarea id="mensaje" name="message" rows="5" required placeholder="¿En qué puedo acompañarte hoy?"></textarea>
                 </div>
 
+                <!-- Trampa para bots: las personas no ven este campo -->
+                <div class="campo-trampa" aria-hidden="true">
+                    <label for="sitio_web">No completar</label>
+                    <input type="text" id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off">
+                </div>
+
                 <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+                <p id="aviso-contacto" class="aviso-contacto" role="status" aria-live="polite"></p>
             </form>
         </div>
     </section>
@@ -176,6 +183,9 @@
             <p>&copy; 2026 Beliza Castillo. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <script src="../../js/config.js"></script>
+    <script src="../../js/contacto.js"></script>
 
     <!-- SCRIPT DE INICIALIZACIÓN DEL CARRITO -->
     <script>

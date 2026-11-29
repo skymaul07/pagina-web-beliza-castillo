@@ -823,3 +823,37 @@ ul li a:hover {
     .banner-reserva-texto { font-size: 20px; }
     .btn-reserva { font-size: 17px; padding: 14px 32px; }
 }
+
+/* ==========================================
+   FORMULARIO DE CONTACTO: trampa para bots y avisos
+   ========================================== */
+.campo-trampa {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.aviso-contacto {
+    margin-top: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.aviso-contacto:empty {
+    display: none;
+}
+
+.aviso-contacto.ok {
+    color: #2e7d32;
+}
+
+.aviso-contacto.error {
+    color: #b00020;
+}
+
+.btn-enviar:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}

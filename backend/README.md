@@ -11,20 +11,25 @@ backend/
 ├── src/controllers/         → reciben la petición y responden
 ├── src/services/            → lógica y validaciones
 ├── src/models/              → acceso a Firestore
-├── src/middlewares/         → verificación del token JWT
-├── src/config/firebase.js   → conexión a Firebase
+├── src/middlewares/         → token JWT y límite de envíos
+├── src/config/firebase.js   → conexión a Firebase (firebase-admin)
+├── firestore.rules          → reglas que cierran la base al acceso directo
 ├── scripts/seed-servicios.js → carga los servicios de pages/Servicios/servicios.json
 ├── scripts/hash-password.js  → genera el hash de tu contraseña
+├── scripts/encode-credentials.js → prepara la clave de Firebase para el .env
 └── test/                    → pruebas automáticas (no usan Firebase)
 ```
 
 ## 🔧 Cómo usarlo en tu compu
 1. `cd backend`
 2. `npm install`
-3. Copiá `.env.example` como `.env` y completá tus datos de Firebase.
+3. Copiá `.env.example` como `.env`.
+   - En Firebase Console > Configuración del proyecto > Cuentas de servicio, tocá **Generar nueva clave privada** (descarga un JSON).
+   - `npm run encode-credentials -- ruta/al/archivo.json` y pegá el resultado en `FIREBASE_SERVICE_ACCOUNT_BASE64`.
+   - Guardá ese JSON fuera del repo: es una llave maestra de tu base.
 4. Generá tu contraseña cifrada y pegala en `ADMIN_PASSWORD_HASH`:
    `npm run hash-password -- "tu-contraseña"`
-5. Cargá los 10 servicios en Firestore: `npm run seed`
+5. Cargá los 7 servicios en Firestore: `npm run seed`
 6. Levantá el servidor: `npm run dev` → http://localhost:3000
 7. Pruebas: `npm test`
 
@@ -37,11 +42,17 @@ backend/
 | POST | /api/servicios | Crea un servicio | JWT |
 | PUT | /api/servicios/:id | Edita uno o más campos | JWT |
 | DELETE | /api/servicios/:id | Elimina un servicio | JWT |
+| POST | /api/contacto | Envía un mensaje del formulario (máx. 5 cada 15 min por IP) | Público |
+| GET | /api/contacto | Lista los mensajes (más nuevos primero) con `sinLeer` | JWT |
+| PATCH | /api/contacto/:id | Marca leído (`{ "leido": true }`) o no leído | JWT |
+| DELETE | /api/contacto/:id | Elimina un mensaje | JWT |
 
 Campos de un servicio: `title`, `category`, `price` (obligatorios) e `image`, `description`, `hotmart` (link de pago internacional) (opcionales). Cualquier otro campo se rechaza.
 
+Campos de un mensaje: `nombre`, `email`, `mensaje` (obligatorios) y `telefono`, `servicio` (opcionales). El campo oculto `sitio_web` es una trampa para bots: si viene completo, el mensaje no se guarda.
+
 ## 🌐 Conectar la página
-En `pages/Servicios/servicios.js`, poné la URL del backend en `API_URL`. Si la API no responde o está vacía, la página sigue usando `servicios.json`.
+En `js/config.js`, poné la URL del backend en `API_URL`. Mientras esté vacía, Servicios usa `servicios.json` y el formulario de Contacto sigue enviando por Formspree.
 
 ## 🚀 Deploy en Render
 - Root Directory: `backend`
@@ -49,5 +60,7 @@ En `pages/Servicios/servicios.js`, poné la URL del backend en `API_URL`. Si la 
 - Start Command: `npm start`
 - Cargá las mismas variables del `.env` en la sección Environment.
 
-## ⚠️ Seguridad: próximo paso
-Igual que en el curso, se usa el SDK de Firebase "de cliente". Con este SDK las reglas de Firestore tienen que permitir escribir, y como la API key de Firebase no es secreta, alguien podría escribir directo en la base salteando el login. Para producción conviene pasar a **firebase-admin** con una cuenta de servicio y cerrar las reglas de Firestore. Es un cambio chico, solo en `src/config/firebase.js` y `src/models/`.
+## 🔒 Seguridad
+- La API usa **firebase-admin** con una cuenta de servicio, así que solo el servidor puede tocar la base.
+- Publicá las reglas de `firestore.rules` (Firebase Console > Firestore > Reglas): bloquean todo acceso directo desde el navegador.
+- El `.env` y el JSON de la cuenta de servicio nunca se suben a GitHub.
