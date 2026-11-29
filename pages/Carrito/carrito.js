@@ -62,31 +62,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const subtotal = precio * cantidad;
             totalAcumulado += subtotal;
 
-            // --- ASIGNACIÓN CON EXTENSIONES REALES COMPROBADAS ---
-            let rutaFinalImagen = '../../img/Logo%20Blanco.png'; 
-            const nombreLimpio = nombreServicio.trim().toLowerCase();
-
-            if (nombreLimpio.includes('amor')) {
-                rutaFinalImagen = '../../img/sevicios/Lectura de Amor.jpg';
-            } else if (nombreLimpio.includes('dinero')) {
-                rutaFinalImagen = '../../img/sevicios/Lectura de Dinero.jpg';
-            } else if (nombreLimpio.includes('completa')) {
-                rutaFinalImagen = '../../img/sevicios/Lectura Completa.png';
-            } else if (nombreLimpio.includes('decisiones')) {
-                rutaFinalImagen = '../../img/sevicios/Lectura de las Decisiones.jpg';
-            } else if (nombreLimpio.includes('ex')) {
-                rutaFinalImagen = '../../img/sevicios/Lectura de mi Ex.jpg';
-            } else if (nombreLimpio.includes('proyectos')) {
-                rutaFinalImagen = '../../img/sevicios/Lectura de Proyectos y Trabajo.jpg';
-            } else if (nombreLimpio.includes('tres')) {
-                rutaFinalImagen = '../../img/sevicios/Lectura de Tres Preguntas.jpg';
-            } else if (nombreLimpio.includes('limpieza de energía')) {
-                rutaFinalImagen = '../../img/sevicios/Limpieza de Energía del Dinero.jpg';
-            } else if (nombreLimpio.includes('limpieza energética')) {
-                rutaFinalImagen = '../../img/sevicios/Limpieza Energética.jpg';
-            } else if (nombreLimpio.includes('constelaciones')) {
-                rutaFinalImagen = '../../img/sevicios/Constelaciones Familiares con Tarot.jpg';
-            }
+            // Usamos la imagen guardada con el producto (rutas locales de servicios.json)
+            let rutaFinalImagen = producto.image || '../../img/Logo%20Blanco.png';
 
             const fila = document.createElement('tr');
             fila.innerHTML = `
