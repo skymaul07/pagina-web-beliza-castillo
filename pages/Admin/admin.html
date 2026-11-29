@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Panel | Beliza Castillo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../../img/favico.ico">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <header class="admin-header">
+        <div class="admin-marca">
+            <img src="../../img/Logo%20Blanco.png" alt="Beliza Castillo">
+            <span>Panel</span>
+        </div>
+        <div class="admin-header-acciones">
+            <a href="../../index.html" class="link-sitio"><i class="fa-solid fa-arrow-up-right-from-square"></i> Ver sitio</a>
+            <button id="btn-salir" class="btn-salir" hidden>Salir</button>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <!-- Sin backend configurado -->
+        <section id="sin-backend" class="tarjeta centrada" hidden>
+            <h1>El panel todavía no está conectado</h1>
+            <p>Cuando el backend esté en línea, poné su dirección en <code>js/config.js</code> y vas a poder entrar acá con tu usuario.</p>
+        </section>
+
+        <!-- Ingreso -->
+        <section id="vista-login" class="tarjeta centrada login" hidden>
+            <h1>Hola, Beliza ✨</h1>
+            <p>Ingresá con tu usuario de administradora.</p>
+            <form id="form-login">
+                <label for="login-email">Email</label>
+                <input type="email" id="login-email" required autocomplete="username">
+                <label for="login-password">Contraseña</label>
+                <input type="password" id="login-password" required autocomplete="current-password">
+                <button type="submit" class="btn-principal">Entrar</button>
+                <p id="error-login" class="error" role="alert"></p>
+            </form>
+        </section>
+
+        <!-- Panel -->
+        <section id="vista-panel" hidden>
+            <nav class="pestanas" role="tablist">
+                <button class="pestana activa" data-vista="pedidos" role="tab">Pedidos <span id="badge-pedidos" class="badge" hidden></span></button>
+                <button class="pestana" data-vista="mensajes" role="tab">Mensajes <span id="badge-mensajes" class="badge" hidden></span></button>
+                <button class="pestana" data-vista="servicios" role="tab">Servicios</button>
+            </nav>
+
+            <div id="vista-pedidos" class="vista">
+                <div class="barra">
+                    <h2>Pedidos</h2>
+                    <div class="barra-acciones">
+                        <select id="filtro-estado" aria-label="Filtrar por estado">
+                            <option value="">Todos</option>
+                            <option value="pagado">Pagados</option>
+                            <option value="pendiente">Pendientes</option>
+                            <option value="revisar">Para revisar</option>
+                            <option value="completado">Completados</option>
+                            <option value="rechazado">Rechazados</option>
+                            <option value="devuelto">Devueltos</option>
+                            <option value="cancelado">Cancelados</option>
+                        </select>
+                        <button class="btn-icono" data-recargar="pedidos" title="Actualizar"><i class="fa-solid fa-rotate"></i></button>
+                    </div>
+                </div>
+                <div id="lista-pedidos"></div>
+            </div>
+
+            <div id="vista-mensajes" class="vista" hidden>
+                <div class="barra">
+                    <h2>Mensajes</h2>
+                    <button class="btn-icono" data-recargar="mensajes" title="Actualizar"><i class="fa-solid fa-rotate"></i></button>
+                </div>
+                <div id="lista-mensajes"></div>
+            </div>
+
+            <div id="vista-servicios" class="vista" hidden>
+                <div class="barra">
+                    <h2>Servicios</h2>
+                    <button id="btn-nuevo-servicio" class="btn-principal chico"><i class="fa-solid fa-plus"></i> Nuevo servicio</button>
+                </div>
+                <div id="lista-servicios"></div>
+            </div>
+        </section>
+    </main>
+
+    <div id="aviso" class="aviso" role="status" hidden></div>
+
+    <script src="../../js/config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
