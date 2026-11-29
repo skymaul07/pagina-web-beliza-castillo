@@ -23,7 +23,7 @@ async function inicializarTienda() {
                          class="img-disparador"
                          data-id="${producto.id}"
                          style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; cursor: pointer;" 
-                         onerror="this.onerror=null; this.src='../../img/servicios/${producto.title}.jpg';">
+                         onerror="this.onerror=null; this.src='../../img/Logo%20Blanco.png';">
                     <h3 style="margin: 10px 0; font-size: 15px; font-weight: 600; color: #333; min-height: 45px; display: flex; align-items: center; justify-content: center;">${producto.title}</h3>
                     <p style="color: #666; font-size: 13px; height: 40px; overflow: hidden; margin-bottom: 12px; line-height: 1.4;">${producto.description}</p>
                     <p style="font-weight: bold; color: #660000; font-size: 16px; margin-bottom: 12px;">$${producto.price.toLocaleString('es-AR')}</p>
