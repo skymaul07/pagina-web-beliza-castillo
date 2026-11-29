@@ -17,6 +17,13 @@ export const rateLimit = ({ ventanaMs = 15 * 60 * 1000, max = 5 } = {}) => {
 
     recientes.push(ahora);
     registros.set(ip, recientes);
+
+    // Limpieza para que la memoria no crezca sin límite
+    if (registros.size > 5000) {
+      for (const [clave, tiempos] of registros) {
+        if (!tiempos.some(t => ahora - t < ventanaMs)) registros.delete(clave);
+      }
+    }
     next();
   };
 };

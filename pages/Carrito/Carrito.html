@@ -250,6 +250,65 @@
             color: #888;
             font-size: 13px;
         }
+        /* Datos para pagar con Mercado Pago */
+        .datos-comprador {
+            width: 100%;
+            max-width: 520px;
+            background: #fff;
+            border: 1px solid #eadfc0;
+            border-radius: 14px;
+            padding: 20px 22px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            font-family: 'Poppins', sans-serif;
+        }
+        .datos-comprador h3 {
+            margin: 0 0 12px;
+            color: #660000;
+            font-size: 17px;
+        }
+        .datos-comprador label {
+            display: block;
+            font-size: 14px;
+            margin: 10px 0 4px;
+            color: #444;
+        }
+        .datos-comprador input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+        }
+        .datos-comprador .btn-confirmar {
+            margin-top: 16px;
+            width: 100%;
+        }
+        .datos-comprador .btn-confirmar:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+        .error-pago {
+            color: #b00020;
+            font-size: 14px;
+            margin: 10px 0 0;
+        }
+        .error-pago:empty { display: none; }
+
+        /* Aviso al volver de Mercado Pago */
+        .aviso-pago {
+            max-width: 900px;
+            margin: 0 auto 25px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        .aviso-pago.aprobado { background: #e8f5e9; border-left: 5px solid #2e7d32; color: #1b5e20; }
+        .aviso-pago.pendiente { background: #fdf8e2; border-left: 5px solid #d4af37; color: #5c4600; }
+        .aviso-pago.rechazado { background: #fdecea; border-left: 5px solid #b00020; color: #7f0015; }
     </style>
 </head>
 <body>
@@ -296,6 +355,8 @@
     <main class="carrito-page-container">
         <h1 class="titulo-carrito-pagina">Tu Carrito de Sesiones</h1>
 
+        <div id="aviso-pago" class="aviso-pago" role="status" style="display: none;"></div>
+
         <div class="tabla-carrito-wrapper">
             <table class="tabla-carrito">
                 <thead>
@@ -341,6 +402,19 @@
                 <button id="btn-finalizar" class="btn-confirmar">Proceder al Pago</button>
             </div>
 
+            <!-- DATOS PARA PAGAR CON MERCADO PAGO (se muestra al tocar "Proceder al Pago") -->
+            <form id="datos-comprador" class="datos-comprador" style="display: none;">
+                <h3>Tus datos para el pago</h3>
+                <label for="comprador-nombre">Nombre completo</label>
+                <input type="text" id="comprador-nombre" name="nombre" required maxlength="100" autocomplete="name">
+                <label for="comprador-email">Email</label>
+                <input type="email" id="comprador-email" name="email" required maxlength="150" autocomplete="email">
+                <label for="comprador-telefono">WhatsApp (opcional)</label>
+                <input type="tel" id="comprador-telefono" name="telefono" maxlength="40" autocomplete="tel">
+                <button type="submit" class="btn-confirmar">Ir a Mercado Pago</button>
+                <p id="error-pago" class="error-pago" role="alert"></p>
+            </form>
+
             <!-- PAGO INTERNACIONAL (Hotmart): un link por servicio -->
             <div id="bloque-internacional" class="bloque-internacional" style="display: none;">
                 <p class="titulo-internacional">🌎 ¿Estás fuera de Argentina?</p>
@@ -380,6 +454,7 @@
     </footer>
 
     <!-- VINCULACIÓN CON TU LÓGICA LOGÍSTICA DE JAVASCRIPT -->
+    <script src="../../js/config.js"></script>
     <script src="carrito.js"></script>
 
     <!-- BOTÓN FLOTANTE DE WHATSAPP -->

@@ -29,10 +29,37 @@ mock.module('../src/models/mensaje.model.js', {
   }
 });
 
+const pedidos = new Map();
+mock.module('../src/models/pedido.model.js', {
+  namedExports: {
+    createPedido: async (d) => { const id = 'p' + (siguienteId++); pedidos.set(id, d); return { id, ...d }; },
+    getPedidos: async () => [...pedidos.entries()].map(([id, d]) => ({ id, ...d })).reverse(),
+    getPedidoById: async (id) => (pedidos.has(id) ? { id, ...pedidos.get(id) } : null),
+    updatePedido: async (id, d) => { pedidos.set(id, { ...pedidos.get(id), ...d }); }
+  }
+});
+
+// Mercado Pago falso: guarda la última preferencia y devuelve pagos inventados
+const mpFalso = { configurado: true, ultimaPreferencia: null, pagos: new Map(), falla: false };
+mock.module('../src/services/mercadopago.client.js', {
+  namedExports: {
+    mercadoPagoConfigurado: () => mpFalso.configurado,
+    crearPreferencia: async (pref) => {
+      if (mpFalso.falla) throw new Error('MP caído');
+      mpFalso.ultimaPreferencia = pref;
+      return { id: 'pref-1', init_point: 'https://www.mercadopago.com.ar/checkout/v1/redirect?pref_id=pref-1' };
+    },
+    obtenerPago: async (id) => mpFalso.pagos.get(String(id))
+  }
+});
+
 process.env.JWT_SECRET_KEY = 'clave-de-prueba';
 process.env.ADMIN_EMAIL = 'admin@prueba.test';
 process.env.ADMIN_PASSWORD_HASH = await bcrypt.hash('clave-correcta', 4);
 delete process.env.CORS_ORIGINS;
+process.env.FRONTEND_URL = 'https://skymaul07.github.io/pagina-web-beliza-castillo/';
+process.env.BACKEND_URL = 'https://api.prueba.test';
+delete process.env.MP_WEBHOOK_SECRET;
 
 const { createApp } = await import('../src/app.js');
 let server, base;
@@ -46,10 +73,10 @@ before(async () => {
 });
 after(() => server.close());
 
-const pedir = async (metodo, ruta, { body, token } = {}) => {
+const pedir = async (metodo, ruta, { body, token, ip } = {}) => {
   const res = await fetch(base + ruta, {
     method: metodo,
-    headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
+    headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }), ...(ip && { 'X-Forwarded-For': ip }) },
     body: body === undefined ? undefined : (typeof body === 'string' ? body : JSON.stringify(body))
   });
   return { status: res.status, json: await res.json() };
@@ -155,4 +182,114 @@ test('contacto: solo la administradora lee, marca y borra mensajes', async () =>
   assert.equal((await pedir('PATCH', '/api/contacto/nada', { token, body: {} })).status, 404);
   assert.equal((await pedir('DELETE', `/api/contacto/${id}`, { token })).status, 200);
   assert.equal(mensajes.has(id), false);
+});
+
+const comprador = { nombre: 'Ana', email: 'ana@x.test' };
+
+test('pedidos: el servidor pone los precios y arma el pago', async () => {
+  // Precios de la base: 1 = 20000, 2 = 30000. El precio que mande el navegador se ignora.
+  const r = await pedir('POST', '/api/pedidos', { body: { comprador, items: [{ id: '1', cantidad: 2, price: 1 }, { id: 2 }] }, ip: '10.0.0.1' });
+  assert.equal(r.status, 201);
+  assert.equal(r.json.data.total, 70000);
+  assert.match(r.json.data.init_point, /mercadopago/);
+
+  const pedido = pedidos.get(r.json.data.id);
+  assert.equal(pedido.estado, 'pendiente');
+  assert.equal(pedido.mp_preferencia, 'pref-1');
+  const pref = mpFalso.ultimaPreferencia;
+  assert.equal(pref.external_reference, r.json.data.id);
+  assert.deepEqual(pref.items.map(i => [i.title, i.unit_price, i.quantity]), [['Lectura de Amor', 20000, 2], ['Limpieza Energética', 30000, 1]]);
+  assert.equal(pref.back_urls.success, 'https://skymaul07.github.io/pagina-web-beliza-castillo/pages/Carrito/Carrito.html?pago=aprobado');
+  assert.equal(pref.notification_url, 'https://api.prueba.test/api/pedidos/webhook');
+});
+
+test('pedidos: rechaza carritos y datos inválidos', async () => {
+  const intentos = [
+    { comprador, items: [] },
+    { comprador, items: [{ id: '1', cantidad: 0 }] },
+    { comprador, items: [{ id: '1', cantidad: 1.5 }] },
+    { comprador, items: [{ id: '1', cantidad: 6 }, { id: '1', cantidad: 6 }] },
+    { comprador, items: [{ id: '999' }] },
+    { comprador: { nombre: 'Ana' }, items: [{ id: '1' }] },
+    { comprador: { nombre: 'Ana', email: 'malo' }, items: [{ id: '1' }] }
+  ];
+  for (const body of intentos) {
+    assert.equal((await pedir('POST', '/api/pedidos', { body, ip: '10.0.0.2' })).status, 400, JSON.stringify(body));
+  }
+});
+
+test('pedidos: si Mercado Pago falla o no está configurado, avisa sin romper', async () => {
+  mpFalso.falla = true;
+  const r = await pedir('POST', '/api/pedidos', { body: { comprador, items: [{ id: '1' }] }, ip: '10.0.0.3' });
+  assert.equal(r.status, 502);
+  assert.equal([...pedidos.values()].at(-1).estado, 'cancelado');
+  mpFalso.falla = false;
+
+  mpFalso.configurado = false;
+  assert.equal((await pedir('POST', '/api/pedidos', { body: { comprador, items: [{ id: '1' }] }, ip: '10.0.0.4' })).status, 503);
+  mpFalso.configurado = true;
+});
+
+test('pedidos: el aviso de Mercado Pago marca el pedido según el pago real', async () => {
+  const r = await pedir('POST', '/api/pedidos', { body: { comprador, items: [{ id: '1' }] }, ip: '10.0.0.5' });
+  const id = r.json.data.id;
+
+  mpFalso.pagos.set('111', { id: 111, status: 'approved', external_reference: id, transaction_amount: 20000, currency_id: 'ARS' });
+  assert.equal((await pedir('POST', '/api/pedidos/webhook?data.id=111&type=payment', { body: { type: 'payment', data: { id: '111' } } })).status, 200);
+  assert.equal(pedidos.get(id).estado, 'pagado');
+  assert.equal(pedidos.get(id).mp_pago, '111');
+
+  // Pago por menos plata de la que corresponde: queda para revisar
+  mpFalso.pagos.set('112', { id: 112, status: 'approved', external_reference: id, transaction_amount: 10, currency_id: 'ARS' });
+  await pedir('POST', '/api/pedidos/webhook', { body: { type: 'payment', data: { id: '112' } } });
+  assert.equal(pedidos.get(id).estado, 'revisar');
+
+  // Otros avisos se ignoran
+  assert.equal((await pedir('POST', '/api/pedidos/webhook', { body: { type: 'merchant_order', data: { id: '5' } } })).status, 200);
+});
+
+test('pedidos: con clave secreta, el aviso necesita firma válida', async () => {
+  const { createHmac } = await import('node:crypto');
+  process.env.MP_WEBHOOK_SECRET = 'secreto-de-prueba';
+  const r = await pedir('POST', '/api/pedidos', { body: { comprador, items: [{ id: '2' }] }, ip: '10.0.0.6' });
+  const id = r.json.data.id;
+  mpFalso.pagos.set('abc123', { id: 'abc123', status: 'approved', external_reference: id, transaction_amount: 30000, currency_id: 'ARS' });
+  const ruta = '/api/pedidos/webhook?data.id=ABC123&type=payment';
+  const cuerpo = JSON.stringify({ type: 'payment', data: { id: 'ABC123' } });
+
+  const sinFirma = await fetch(base + ruta, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: cuerpo });
+  assert.equal(sinFirma.status, 401);
+  assert.equal(pedidos.get(id).estado, 'pendiente');
+
+  const v1 = createHmac('sha256', 'secreto-de-prueba').update('id:abc123;request-id:req-1;ts:1700;').digest('hex');
+  mpFalso.pagos.set('ABC123', mpFalso.pagos.get('abc123'));
+  const conFirma = await fetch(base + ruta, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-signature': `ts=1700,v1=${v1}`, 'x-request-id': 'req-1' },
+    body: cuerpo
+  });
+  assert.equal(conFirma.status, 200);
+  assert.equal(pedidos.get(id).estado, 'pagado');
+  delete process.env.MP_WEBHOOK_SECRET;
+});
+
+test('pedidos: solo la administradora los ve y cambia su estado', async () => {
+  assert.equal((await pedir('GET', '/api/pedidos')).status, 401);
+  const token = await login();
+  const lista = await pedir('GET', '/api/pedidos', { token });
+  assert.equal(lista.status, 200);
+  const id = lista.json.data[0].id;
+  assert.equal((await pedir('GET', `/api/pedidos/${id}`, { token })).json.data.id, id);
+  assert.equal((await pedir('PATCH', `/api/pedidos/${id}`, { token, body: { estado: 'inventado' } })).status, 400);
+  assert.equal((await pedir('PATCH', `/api/pedidos/${id}`, { token, body: { estado: 'completado' } })).status, 200);
+  assert.equal(pedidos.get(id).estado, 'completado');
+  assert.equal((await pedir('GET', '/api/pedidos/nada', { token })).status, 404);
+});
+
+test('pedidos: frena muchos pedidos seguidos desde la misma IP', async () => {
+  let ultimo;
+  for (let i = 0; i < 11; i++) {
+    ultimo = await pedir('POST', '/api/pedidos', { body: { comprador, items: [{ id: '1' }] }, ip: '10.9.9.9' });
+  }
+  assert.equal(ultimo.status, 429);
 });

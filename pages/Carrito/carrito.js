@@ -169,18 +169,101 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ==========================================
+    // PAGO EN ARGENTINA
+    // Con backend: pedimos nombre y email, el servidor arma el pago y vamos a Mercado Pago.
+    // Sin backend: enviamos el pedido por WhatsApp.
+    // ==========================================
+    const API_URL = window.BELIZA_API_URL || '';
+    const WHATSAPP = '5491166180304';
+    const formComprador = document.getElementById('datos-comprador');
+    const errorPago = document.getElementById('error-pago');
+
+    function leerCarrito() {
+        return JSON.parse(localStorage.getItem('carritoDeCompras')) || [];
+    }
+
+    function pedirPorWhatsApp(carrito) {
+        const lineas = carrito.map(p => `• ${p.title || p.titulo || p.nombre || 'Servicio'} x${parseInt(p.cantidad) || 1}`);
+        const texto = `Hola Beliza! Quiero reservar:\n${lineas.join('\n')}\nTotal: ${totalGeneral ? totalGeneral.textContent : ''}`;
+        window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, '_blank');
+    }
+
     if (btnFinalizar) {
         btnFinalizar.addEventListener('click', () => {
-            const carrito = JSON.parse(localStorage.getItem('carritoDeCompras')) || [];
+            const carrito = leerCarrito();
             if (carrito.length === 0) {
                 mostrarToast('El carrito está vacío.');
                 return;
             }
-            mostrarToast('🔮 Redirigiendo a la plataforma de pago...');
-            const urlDeTuPlataformaDePago = "https://www.mercadopago.com.ar/... (TU_LINK_AQUÍ)";
-            setTimeout(() => { window.open(urlDeTuPlataformaDePago, '_blank'); }, 1500);
+            if (!API_URL || !formComprador) {
+                pedirPorWhatsApp(carrito);
+                return;
+            }
+            formComprador.style.display = 'block';
+            formComprador.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            document.getElementById('comprador-nombre').focus();
         });
     }
 
+    if (formComprador) {
+        formComprador.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const carrito = leerCarrito();
+            if (carrito.length === 0) {
+                mostrarToast('El carrito está vacío.');
+                return;
+            }
+            const boton = formComprador.querySelector('button[type="submit"]');
+            boton.disabled = true;
+            boton.textContent = 'Preparando el pago...';
+            errorPago.textContent = '';
+
+            try {
+                const res = await fetch(`${API_URL}/api/pedidos`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        items: carrito.map(p => ({ id: String(p.id), cantidad: parseInt(p.cantidad) || 1 })),
+                        comprador: {
+                            nombre: formComprador.nombre.value,
+                            email: formComprador.email.value,
+                            telefono: formComprador.telefono.value
+                        }
+                    })
+                });
+                const json = await res.json().catch(() => ({}));
+                if (res.ok && json.data?.init_point) {
+                    window.location.href = json.data.init_point;
+                    return;
+                }
+                errorPago.textContent = json.message || 'No se pudo iniciar el pago. Probá de nuevo o escribime por WhatsApp.';
+            } catch {
+                errorPago.textContent = 'No se pudo iniciar el pago. Probá de nuevo o escribime por WhatsApp.';
+            }
+            boton.disabled = false;
+            boton.textContent = 'Ir a Mercado Pago';
+        });
+    }
+
+    // Al volver de Mercado Pago la dirección trae ?pago=aprobado | pendiente | rechazado
+    function mostrarResultadoPago() {
+        const aviso = document.getElementById('aviso-pago');
+        const resultado = new URLSearchParams(window.location.search).get('pago');
+        const textos = {
+            aprobado: '✨ ¡Gracias! Tu pago fue aprobado. Escribime por WhatsApp para que coordinemos el día y horario de tu sesión.',
+            pendiente: '⏳ Tu pago quedó pendiente. Apenas Mercado Pago lo confirme, te escribo para coordinar.',
+            rechazado: 'El pago no se completó. Podés intentarlo de nuevo o escribirme por WhatsApp.'
+        };
+        if (!aviso || !textos[resultado]) return;
+
+        aviso.textContent = textos[resultado];
+        aviso.className = `aviso-pago ${resultado}`;
+        aviso.style.display = 'block';
+        if (resultado !== 'rechazado') localStorage.removeItem('carritoDeCompras');
+        history.replaceState(null, '', window.location.pathname);
+    }
+
+    mostrarResultadoPago();
     cargarProductosCarrito();
 });
