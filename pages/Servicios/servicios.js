@@ -1,3 +1,22 @@
+// URL del backend (carpeta backend/). Dejala vacía para usar solo el JSON local.
+// Ejemplo cuando esté en Render: 'https://tu-api.onrender.com'
+const API_URL = '';
+
+// Pide los servicios a la API; si no responde o no tiene datos, usa servicios.json
+async function obtenerServicios() {
+    if (API_URL) {
+        try {
+            const respuesta = await fetch(`${API_URL}/api/servicios`);
+            const json = await respuesta.json();
+            if (respuesta.ok && json.success && json.data.length) return json.data;
+        } catch (error) {
+            console.warn('La API no respondió, usando servicios.json:', error);
+        }
+    }
+    const respuesta = await fetch('./servicios.json');
+    return respuesta.json();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     inicializarTienda();
     crearEstructuraModal(); // Prepara el modal invisible en la pantalla al cargar
@@ -8,9 +27,7 @@ async function inicializarTienda() {
     if (!contenedor) return;
 
     try {
-        // Hacemos el fetch al archivo json local
-        const respuesta = await fetch('./servicios.json');
-        const servicios = await respuesta.json();
+        const servicios = await obtenerServicios();
 
         contenedor.innerHTML = '';
 
