@@ -293,3 +293,19 @@ test('pedidos: frena muchos pedidos seguidos desde la misma IP', async () => {
   }
   assert.equal(ultimo.status, 429);
 });
+
+test('carga inicial: llena la base vacía y no pisa servicios existentes', async () => {
+  const { cargarServiciosIniciales } = await import('../src/services/seed.service.js');
+  const silencio = () => {};
+  const copia = new Map(memoria);
+
+  assert.equal((await cargarServiciosIniciales({ soloSiVacio: true, log: silencio })).omitido, true);
+
+  memoria.clear();
+  const r = await cargarServiciosIniciales({ soloSiVacio: true, log: silencio });
+  assert.equal(r.cargados, 7);
+  assert.equal(memoria.get('4').price, 45000);
+
+  memoria.clear();
+  for (const [k, v] of copia) memoria.set(k, v);
+});
