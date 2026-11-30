@@ -1,0 +1,143 @@
+:root {
+    --bordo: #660000;
+    --bordo-oscuro: #4a0000;
+    --dorado: #b8892b;
+    --fondo: #f7f4ee;
+    --borde: #eadfc0;
+    --texto: #333;
+    --suave: #777;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+[hidden] { display: none !important; }
+
+.admin-header {
+    background: var(--bordo);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.admin-marca { display: flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: 1px; }
+.admin-marca img { height: 42px; }
+.admin-header-acciones { display: flex; align-items: center; gap: 16px; }
+.link-sitio { color: #fff; text-decoration: none; font-size: 14px; opacity: 0.9; }
+.link-sitio:hover { opacity: 1; }
+.btn-salir {
+    background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 20px; padding: 6px 16px; cursor: pointer; font-family: inherit;
+}
+.btn-salir:hover { background: rgba(255,255,255,0.1); }
+
+.admin-main { max-width: 1100px; margin: 0 auto; padding: 30px 20px 60px; }
+
+.tarjeta {
+    background: #fff; border: 1px solid var(--borde); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.centrada { max-width: 440px; margin: 60px auto; text-align: center; }
+.centrada h1 { color: var(--bordo); font-size: 24px; margin: 0 0 8px; }
+.centrada p { color: var(--suave); }
+.login form { text-align: left; margin-top: 20px; }
+
+label { display: block; font-size: 13px; color: #555; margin: 12px 0 4px; font-weight: 600; }
+input, select, textarea {
+    width: 100%; padding: 9px 12px; border: 1px solid #ddd; border-radius: 8px;
+    font-family: inherit; font-size: 14px; background: #fff;
+}
+textarea { resize: vertical; min-height: 80px; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--dorado); outline-offset: -1px; }
+
+.btn-principal {
+    background: var(--bordo); color: #fff; border: none; border-radius: 25px;
+    padding: 11px 28px; font-family: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+    margin-top: 18px; width: 100%;
+}
+.btn-principal:hover { background: var(--bordo-oscuro); }
+.btn-principal:disabled { opacity: 0.7; cursor: wait; }
+.btn-principal.chico { width: auto; margin: 0; padding: 8px 18px; font-size: 14px; }
+.btn-secundario {
+    background: #fff; color: var(--bordo); border: 1px solid var(--bordo); border-radius: 20px;
+    padding: 6px 14px; font-family: inherit; font-size: 13px; cursor: pointer;
+}
+.btn-secundario:hover { background: #fbf3f3; }
+.btn-peligro { color: #b00020; border-color: #b00020; }
+.btn-icono {
+    background: #fff; border: 1px solid #ddd; border-radius: 50%; width: 36px; height: 36px;
+    cursor: pointer; color: var(--bordo);
+}
+.error { color: #b00020; font-size: 14px; margin: 12px 0 0; }
+.error:empty { display: none; }
+
+.pestanas { display: flex; gap: 8px; margin-bottom: 22px; flex-wrap: wrap; }
+.pestana {
+    background: #fff; border: 1px solid var(--borde); border-radius: 25px; padding: 9px 20px;
+    font-family: inherit; font-size: 15px; cursor: pointer; color: var(--texto);
+}
+.pestana.activa { background: var(--bordo); color: #fff; border-color: var(--bordo); }
+.badge {
+    background: var(--dorado); color: #fff; border-radius: 12px; padding: 1px 8px;
+    font-size: 12px; margin-left: 4px;
+}
+
+.barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.barra h2 { margin: 0; color: var(--bordo); font-size: 20px; }
+.barra-acciones { display: flex; gap: 8px; align-items: center; }
+.barra-acciones select { width: auto; }
+
+.lista { display: grid; gap: 12px; }
+.vacio { color: var(--suave); text-align: center; padding: 40px 0; }
+
+/* Pedidos */
+.pedido { display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; }
+.pedido-cabecera { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.pedido-cabecera strong { font-size: 16px; }
+.fecha { color: var(--suave); font-size: 13px; }
+.contacto { font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+.contacto a { color: var(--bordo); text-decoration: none; }
+.items { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: #444; }
+.pedido-lado { text-align: right; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+.total { font-size: 18px; font-weight: 700; color: var(--bordo); }
+.pedido-lado select { width: 150px; }
+.estado { display: inline-block; border-radius: 12px; padding: 2px 10px; font-size: 12px; font-weight: 600; }
+.estado-pagado { background: #e8f5e9; color: #1b5e20; }
+.estado-completado { background: #e3f2fd; color: #0d47a1; }
+.estado-pendiente { background: #fdf8e2; color: #5c4600; }
+.estado-revisar { background: #fff3e0; color: #a64b00; }
+.estado-rechazado, .estado-cancelado, .estado-devuelto { background: #f3f3f3; color: #666; }
+
+/* Mensajes */
+.mensaje.sin-leer { border-left: 5px solid var(--dorado); }
+.mensaje-texto { white-space: pre-wrap; margin: 10px 0; font-size: 14.5px; line-height: 1.5; }
+.acciones { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Servicios */
+.servicio-form { display: grid; grid-template-columns: 110px 1fr; gap: 16px; }
+.servicio-form img { width: 110px; height: 110px; object-fit: cover; border-radius: 10px; background: #eee; }
+.campos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 0 12px; }
+.campos .ancho { grid-column: 1 / -1; }
+.campos label { margin-top: 8px; }
+.servicio-form .acciones { grid-column: 1 / -1; justify-content: flex-end; margin-top: 6px; }
+
+.aviso {
+    position: fixed; bottom: 20px; right: 20px; background: #333; color: #fff;
+    padding: 12px 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); font-size: 14px;
+}
+.aviso.error-aviso { background: #b00020; }
+
+@media (max-width: 700px) {
+    .pedido { grid-template-columns: 1fr; }
+    .pedido-lado { align-items: flex-start; text-align: left; }
+    .servicio-form { grid-template-columns: 1fr; }
+    .campos { grid-template-columns: 1fr; }
+    .admin-marca span { display: none; }
+}

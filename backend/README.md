@@ -64,6 +64,15 @@ Campos de un mensaje: `nombre`, `email`, `mensaje` (obligatorios) y `telefono`, 
 
 Para activarlo: cargá `MP_ACCESS_TOKEN`, `MP_WEBHOOK_SECRET`, `FRONTEND_URL` y `BACKEND_URL` en Render. En tu aplicación de Mercado Pago, configurá el webhook con la URL `https://tu-api.onrender.com/api/pedidos/webhook` y el evento **Pagos**. Probá primero con las credenciales de prueba.
 
+## 🛠️ Panel de administración
+Está en `pages/Admin/admin.html` (por ejemplo https://skymaul07.github.io/pagina-web-beliza-castillo/pages/Admin/admin.html). No aparece en el menú ni en Google: guardalo en favoritos.
+Entrás con `ADMIN_EMAIL` y tu contraseña, y desde ahí:
+- **Pedidos:** ver quién compró, qué y cuánto, filtrar por estado y marcarlos (por ejemplo "Completado" cuando hiciste la sesión).
+- **Mensajes:** leer lo que llega del formulario de Contacto, responder por email o WhatsApp, marcar leídos y borrar.
+- **Servicios:** cambiar nombres, precios, descripciones, imágenes y links de Hotmart, crear y eliminar servicios.
+
+La sesión dura 2 horas y se cierra al cerrar la pestaña. El login permite 10 intentos cada 15 minutos.
+
 ## 🌐 Conectar la página
 En `js/config.js`, poné la URL del backend en `API_URL`. Mientras esté vacía, Servicios usa `servicios.json`, el formulario de Contacto sigue enviando por Formspree y "Proceder al Pago" manda el pedido por WhatsApp.
 
