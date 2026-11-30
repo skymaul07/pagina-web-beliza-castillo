@@ -233,6 +233,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     })
                 });
                 const json = await res.json().catch(() => ({}));
+                // Si los pagos online todavía no están activados, seguimos por WhatsApp
+                if (res.status === 503) {
+                    pedirPorWhatsApp(carrito);
+                    boton.disabled = false;
+                    boton.textContent = 'Ir a Mercado Pago';
+                    return;
+                }
                 if (res.ok && json.data?.init_point) {
                     window.location.href = json.data.init_point;
                     return;
