@@ -77,10 +77,16 @@ La sesión dura 2 horas y se cierra al cerrar la pestaña. El login permite 10 i
 En `js/config.js`, poné la URL del backend en `API_URL`. Mientras esté vacía, Servicios usa `servicios.json`, el formulario de Contacto sigue enviando por Formspree y "Proceder al Pago" manda el pedido por WhatsApp.
 
 ## 🚀 Deploy en Render
-- Root Directory: `backend`
-- Build Command: `npm install`
-- Start Command: `npm start`
-- Cargá las mismas variables del `.env` en la sección Environment.
+1. En Render: **New > Web Service**, conectá el repo `pagina-web-beliza-castillo`.
+2. Root Directory: `backend` · Build Command: `npm install` · Start Command: `npm start` · Región: Oregon u Ohio (cerca de Firestore nam5).
+3. **Secret Files:** subí el JSON de la cuenta de servicio con el nombre `firebase.json`.
+4. **Environment:**
+   - `GOOGLE_APPLICATION_CREDENTIALS=/etc/secrets/firebase.json`
+   - `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` y `JWT_SECRET_KEY` (generalos en `pages/Admin/preparar.html`, todo se calcula en tu navegador)
+   - `CORS_ORIGINS=https://skymaul07.github.io`
+   - `FRONTEND_URL`, `BACKEND_URL` y los de Mercado Pago cuando los tengas
+5. Al arrancar por primera vez, si la base está vacía, el servidor carga solo los servicios de `servicios.json`.
+6. Poné la URL de Render en `js/config.js`.
 
 ## 🔒 Seguridad
 - La API usa **firebase-admin** con una cuenta de servicio, así que solo el servidor puede tocar la base.

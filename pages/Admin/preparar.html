@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Preparar claves | Beliza Castillo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../../img/favico.ico">
+    <link rel="stylesheet" href="admin.css">
+    <style>
+        .paso { margin-bottom: 18px; text-align: left; }
+        .paso h2 { color: var(--bordo); font-size: 18px; margin: 0 0 6px; }
+        .paso p { color: #555; font-size: 14px; margin: 0 0 10px; }
+        .resultado { display: flex; gap: 8px; margin-top: 10px; }
+        .resultado input { font-family: monospace; font-size: 13px; background: #faf7f0; }
+        .resultado button { flex-shrink: 0; }
+        .nota { font-size: 13px; color: var(--suave); text-align: center; }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="admin-marca">
+            <img src="../../img/Logo%20Blanco.png" alt="Beliza Castillo">
+            <span>Preparar claves</span>
+        </div>
+    </header>
+
+    <main class="admin-main" style="max-width: 700px;">
+        <p class="nota">🔒 Todo se calcula en tu navegador. Nada de lo que escribas acá se envía a ningún lado.</p>
+
+        <section class="tarjeta paso">
+            <h2>1. Tu contraseña del panel</h2>
+            <p>Elegí una contraseña larga (12 caracteres o más) que no uses en otro lado. Anotala en un lugar seguro: con ella vas a entrar al panel.</p>
+            <form id="form-clave">
+                <label for="clave">Contraseña</label>
+                <input type="password" id="clave" required minlength="12" autocomplete="new-password">
+                <label for="clave2">Repetila</label>
+                <input type="password" id="clave2" required minlength="12" autocomplete="new-password">
+                <button type="submit" class="btn-principal">Generar contraseña cifrada</button>
+                <p id="error-clave" class="error" role="alert"></p>
+            </form>
+            <div id="bloque-hash" hidden>
+                <label for="hash">Pegalo en Render como <strong>ADMIN_PASSWORD_HASH</strong></label>
+                <div class="resultado">
+                    <input type="text" id="hash" readonly>
+                    <button type="button" class="btn-secundario" data-copiar="hash">Copiar</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="tarjeta paso">
+            <h2>2. Clave para las sesiones</h2>
+            <p>Es un texto al azar que usa el servidor para firmar tu sesión. No hace falta que lo recuerdes.</p>
+            <label for="jwt">Pegalo en Render como <strong>JWT_SECRET_KEY</strong></label>
+            <div class="resultado">
+                <input type="text" id="jwt" readonly>
+                <button type="button" class="btn-secundario" data-copiar="jwt">Copiar</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="aviso" class="aviso" role="status" hidden></div>
+
+    <script src="bcrypt.js"></script>
+    <script>
+        const $ = (id) => document.getElementById(id);
+
+        // Texto al azar de 48 bytes, en base64 sin símbolos raros
+        const bytes = crypto.getRandomValues(new Uint8Array(48));
+        $('jwt').value = btoa(String.fromCharCode(...bytes)).replace(/\+/g, 'A').replace(/\//g, 'B').replace(/=+$/, '');
+
+        $('form-clave').addEventListener('submit', (e) => {
+            e.preventDefault();
+            $('error-clave').textContent = '';
+            if ($('clave').value !== $('clave2').value) {
+                $('error-clave').textContent = 'Las dos contraseñas no coinciden.';
+                return;
+            }
+            const boton = e.target.querySelector('button');
+            boton.disabled = true;
+            boton.textContent = 'Generando...';
+            setTimeout(() => {
+                $('hash').value = bcrypt.hashSync($('clave').value, 10);
+                $('clave').value = '';
+                $('clave2').value = '';
+                $('bloque-hash').hidden = false;
+                boton.disabled = false;
+                boton.textContent = 'Generar contraseña cifrada';
+            }, 50);
+        });
+
+        document.querySelectorAll('[data-copiar]').forEach(boton => {
+            boton.addEventListener('click', async () => {
+                const campo = $(boton.dataset.copiar);
+                try {
+                    await navigator.clipboard.writeText(campo.value);
+                } catch {
+                    campo.select();
+                    document.execCommand('copy');
+                }
+                const aviso = $('aviso');
+                aviso.textContent = 'Copiado';
+                aviso.hidden = false;
+                setTimeout(() => { aviso.hidden = true; }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
