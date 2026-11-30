@@ -6,7 +6,8 @@ const API_URL = window.BELIZA_API_URL || '';
 async function obtenerServicios() {
     if (API_URL) {
         try {
-            const respuesta = await fetch(`${API_URL}/api/servicios`);
+            // Si el servidor está "dormido" (plan gratis de Render) no esperamos: usamos el JSON
+            const respuesta = await fetch(`${API_URL}/api/servicios`, { signal: AbortSignal.timeout(5000) });
             const json = await respuesta.json();
             if (respuesta.ok && json.success && json.data.length) return json.data;
         } catch (error) {
